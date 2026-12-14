@@ -15,7 +15,7 @@ const schema = z.object({
   DATAFORSEO_ENABLED: z.string().optional(),
   DATAFORSEO_LOGIN: z.string().optional(),
   DATAFORSEO_PASSWORD: z.string().optional(),
-  ADMIN_KEY: z.string().min(16, "ADMIN_KEY must be at least 16 characters"),
+  ADMIN_KEY: z.string({ message: "ADMIN_KEY is required: set it to at least 16 random characters" }).min(16, "ADMIN_KEY must be at least 16 characters"),
   /** Service-account JSON (raw or base64). Add its client_email as a user on each Search Console property. */
   GOOGLE_SERVICE_ACCOUNT_JSON: z.string().optional(),
   /** Bing Webmaster API key (Bing Webmaster Tools > Settings > API access). Own-site data only. */
@@ -73,7 +73,9 @@ export interface Config {
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
-  const parsed = schema.safeParse(env);
+  // A blank line such as `PUBLIC_URL=` (as in .env.example) means "not set", for every setting.
+  const given = Object.fromEntries(Object.entries(env).filter(([, v]) => v !== undefined && v.trim() !== ""));
+  const parsed = schema.safeParse(given);
   if (!parsed.success) {
     const msg = parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ");
     throw new Error(`Invalid configuration: ${msg}`);

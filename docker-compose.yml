@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # One server running Groundvolume and its Postgres. See docs/HOSTING.md.
 #
-#   cp .env.example .env     # fill in ADMIN_KEY, POSTGRES_PASSWORD, DataForSEO credentials, DISCOVERY_CONTACT
+#   cp .env.example .env     # fill in ADMIN_KEY, POSTGRES_PASSWORD, ENCRYPTION_KEY; every data provider is optional
 #   docker compose up -d --build
 #
 # Postgres is NOT published to the host: only the app can reach it. Put a TLS-terminating reverse proxy in front of

@@ -1,12 +1,12 @@
 # Groundvolume
 
-> **Pre-release software.** Groundvolume is early, has had limited real-world use, and comes with **no warranty and no support commitment** (see the [AGPL-3.0](LICENSE), sections 15 and 16). It is not a hosted service: you run it yourself, with your own provider keys. The name is provisional and has not been cleared at any trademark registry.
+> **Pre-release software.** Groundvolume is early, has had limited real-world use, and comes with **no warranty and no support commitment** (see the [AGPL-3.0](LICENSE), sections 15 and 16). It is not a hosted service: you run it yourself, with your own provider keys. The name is not a registered trade mark.
 >
 > **You are responsible for how you use it.** Some data sources it can call are unofficial public endpoints (search-engine autocomplete) whose terms may restrict automated access. It checks robots.txt, rate-limits itself and backs off when blocked, but compliance with each source's terms, and with data-protection law for any data you process, is the operator's responsibility.
 
-A standalone service your apps call for keyword and search-demand data. It sits between your apps and the data providers and gives you:
+A standalone service your apps and AI assistants call for search and AI-demand data: what people search for, how your own sites appear in Google and Bing, and whether AI answers mention you. It sits between your apps and the data providers and gives you:
 
-- **One place for credentials.** Your apps never hold a DataForSEO login. They hold a Groundvolume API key.
+- **One place for credentials.** Your apps never hold a provider login. They hold a Groundvolume key.
 - **A cache.** A keyword is bought once per location and language, then served from cache for 30 days. "No data" answers are cached too, so obscure keywords are not re-bought forever.
 - **Batching.** DataForSEO charges a flat fee per request whatever it carries (up to 1,000 keywords), so Groundvolume always sends full batches.
 - **A ledger.** Every call, cache hit and failure is recorded with cost, caller and outcome.
@@ -42,7 +42,7 @@ Then open `http://127.0.0.1:8787/app` and create the first account (further sign
 
 ```bash
 npm install
-cp .env.example .env     # fill in ADMIN_KEY and the DataForSEO login/password
+cp .env.example .env     # fill in ADMIN_KEY (16+ random characters); every provider is optional
 npx tsx --env-file=.env src/server.ts
 ```
 
@@ -102,7 +102,7 @@ Imported rows are served as `measured`, so `--attest-measured` is required: impo
 
 ## Connect AI assistants (MCP, OpenAPI, function calling)
 
-One tool list (`src/tools.ts`) drives every connector, so they always agree. Sign in to the dashboard API, mint an API key (`POST /app/api/api-key`), then:
+One tool list (`src/tools.ts`) drives every connector, so they always agree. In the dashboard, open **AI connect** and create an API key, then:
 
 | Client | How |
 |---|---|
@@ -152,7 +152,7 @@ Open `http://localhost:8787/app`. The first account can always be created; set `
 
 1. Install `packages/wordpress-plugin/groundvolume-connect` on the site (read-only; it works with Yoast, Rank Math, All in One SEO and MSH SEO).
 2. Set `PUBLIC_URL` and `ENCRYPTION_KEY` on the Groundvolume server.
-3. `POST /app/api/connections/wordpress/start` with `{ "site_url": "...", "consent": true }` and open the returned `authorize_url` while signed in to the site. WordPress's own approval screen appears; no password is copied by hand.
+3. In the dashboard, open **Connections**, enter the site's address and approve access while signed in to the site. WordPress's own approval screen appears; no password is copied by hand. (API: `POST /app/api/connections/wordpress/start`.)
 4. Groundvolume then reads the site every `SYNC_INTERVAL_HOURS` hours. `POST /app/api/connections/:id/sync` syncs now, and assistants can read the result with the `site_content` tool.
 
 Connection addresses typed by users are fetched through a guarded client: https only, private and internal addresses refused (checked when the socket opens), redirects not followed, responses size-capped. Disconnecting deletes the credential and everything collected from the site.
@@ -207,9 +207,9 @@ Create a Google service account, download its JSON key, set `GOOGLE_SERVICE_ACCO
 
 ### Why Bing keyword research is not here
 
-Only Bing **own-site** query stats are implemented. Bing's Bing-wide keyword endpoints (`GetKeyword`, `GetKeywordStats`, `GetRelatedKeywords`) take no site, so they likely return Bing-wide data, and Microsoft's terms on storing and pooling them are unresolved. They stay off until that is settled (spec launch gate G-Q9).
+Only Bing **own-site** query stats are implemented. Bing's Bing-wide keyword endpoints (`GetKeyword`, `GetKeywordStats`, `GetRelatedKeywords`) take no site, so they likely return Bing-wide data, and Microsoft's terms on storing and pooling them are unresolved. They stay off until that is settled.
 
-## D0: measure autocomplete before building discovery
+## Measure autocomplete from your machine
 
 `scripts/d0.ts` is a standalone measurement script, separate from the service. It measures how many suggestions Google, Bing and YouTube autocomplete give per request, how much is duplicate, how fast results saturate, and whether and when your machine gets blocked.
 
@@ -227,7 +227,7 @@ Options: `--skip N` and `--sample N` (evenly spaced sample after skipping the fi
 
 Suggested order: a 20-seed pilot at 1.5 s (about 46 minutes), read `d0-results/<run>/report.md`, then a larger run. Run it again from the machine that will host Groundvolume, because datacenter IPs are untested and may behave differently. Output per run: `requests.jsonl` (every request), `summary.json`, `report.md`.
 
-## Keyword discovery (D1)
+## Keyword discovery
 
 Finds candidate keywords and questions from free public autocomplete endpoints (Google and YouTube; Bing is registered but off), cleans and de-duplicates them, and stores them as candidates. It costs nothing in provider fees. Candidates are **discovery hints, never search volume**: look volumes up afterwards with `/v1/keywords/metrics`.
 
@@ -255,18 +255,15 @@ How it behaves:
 - **Filters.** Rejected phrases (seed itself, URL-like, no letters, gibberish, over-long, your blocklist) are counted with sample examples in the run's `stats` and are not stored as candidates.
 - **Limits.** Per-app daily request cap (default 3,000 real requests; the operator can change it with `PUT /admin/callers/:id/discovery-cap`), per-run request budget, per-seed candidate cap. Operator kill switch per source: `PUT /admin/discovery/sources/:id`.
 
-Known limits of D1: one worker, sources processed one after another; candidate counts are approximate if a run is resumed after a crash; the duplicate key is crude (plural and word-order variants only), with proper lemmatisation, language identification, intent tagging, clustering and scoring planned for D2; verified against the embedded database only, not yet against a real Postgres.
+Known limits: one worker, sources processed one after another; candidate counts are approximate if a run is resumed after a crash; the duplicate key is crude (plural and word-order variants only).
 
-## What it does not do yet
+## What it does not do
 
-Not yet built: SERP results, difficulty scoring, discovery understanding (clustering, intent, scoring, shortlist; D2), connecting discovery to the paid volume waterfall (D3), calibration, and AI-answer tracking. See the spec's delivery plan.
+No search-result (SERP) or rank tracking, no backlink data, no difficulty scoring of its own (difficulty appears only when imported data carries it), and no modelled volume estimates. Volumes come from a provider you pay or from data you import. Real AI prompt volumes are not observable by anyone outside the AI vendors, and Groundvolume does not pretend otherwise.
 
-## Before first real use
+## What has been run for real
 
-- The Search Console request shape follows Google's documented API, and the Bing `GetQueryStats` shape follows Microsoft's JSON samples. Neither has been run against a live account in this project. Run the first sync on one small site and check the row counts against the Search Console and Bing dashboards.
-
-- The DataForSEO response shape and the $0.09-per-request price were written from documentation and a commit message, not from a live call in this project. Run one small live request, compare `GET /admin/provider` balance before and after, and confirm the ledger cost matches.
-- Rotate any DataForSEO password that has ever been committed to a repository, then put the new one in `.env`.
+Search Console, Bing own-site stats, DataForSEO volume lookups, Perplexity answers, Google autocomplete discovery and the WordPress plugin have all been used against the live services. Not yet run live: the OpenAI answer engine, the Google Sheets script, and webhook delivery to a third-party receiver. The clients are not published to npm or PyPI. If something behaves differently for you, please open an issue.
 
 ## Licence, contributing and hosting
 

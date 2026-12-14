@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Groundvolume contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+# One server running Groundvolume and its Postgres. See docs/HOSTING.md.
+#
+#   cp .env.example .env     # fill in ADMIN_KEY, POSTGRES_PASSWORD, DataForSEO credentials, DISCOVERY_CONTACT
+#   docker compose up -d --build
+#
+# Postgres is NOT published to the host: only the app can reach it. Put a TLS-terminating reverse proxy in front of
+# port 8787 (see docs/HOSTING.md); do not expose the port directly to the internet without TLS.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: groundvolume
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: groundvolume
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U groundvolume -d groundvolume"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://groundvolume:${POSTGRES_PASSWORD}@db:5432/groundvolume
+      PORT: "8787"
+    ports:
+      - "127.0.0.1:8787:8787"   # loopback only; the reverse proxy on the host forwards to it
+
+volumes:
+  pgdata:

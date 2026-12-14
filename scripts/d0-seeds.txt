@@ -1,0 +1,207 @@
+# D0 seed list: phrase | language | country | category
+# Mixed on purpose: head/mid/long-tail, several verticals, sensitive topics (expect empty results), and non-English.
+# The first 20 lines are a balanced pilot sample (run with --limit 20).
+
+# ---- pilot sample (20) ----
+competitor analysis tool | en | us | b2b_saas
+crm software | en | us | b2b_saas
+seo audit | en | us | marketing
+email marketing | en | us | marketing
+standing desk | en | us | ecommerce
+running shoes | en | us | ecommerce
+plumber | en | gb | local_services
+dentist near me | en | us | local_services
+back pain | en | us | health_sensitive
+diabetes symptoms | en | us | health_sensitive
+index funds | en | us | finance
+credit score | en | gb | finance
+python tutorial | en | us | tech_dev
+docker compose | en | us | tech_dev
+kitchen renovation | en | gb | home_garden
+cheap flights | en | us | travel
+learn spanish | en | us | education
+meal prep | en | us | food
+small claims court | en | gb | legal
+escritorio de pie | es | es | non_english
+
+# ---- b2b saas ----
+project management software | en | us | b2b_saas
+battlecard template | en | us | b2b_saas
+sales enablement | en | us | b2b_saas
+customer support software | en | us | b2b_saas
+help desk software | en | us | b2b_saas
+invoice software | en | gb | b2b_saas
+accounting software small business | en | us | b2b_saas
+hr software | en | us | b2b_saas
+applicant tracking system | en | us | b2b_saas
+marketing automation | en | us | b2b_saas
+social media scheduler | en | us | b2b_saas
+link building tool | en | us | b2b_saas
+rank tracker | en | us | b2b_saas
+keyword research tool | en | us | b2b_saas
+website builder | en | us | b2b_saas
+landing page builder | en | us | b2b_saas
+ab testing tool | en | us | b2b_saas
+chatbot for website | en | us | b2b_saas
+video conferencing software | en | us | b2b_saas
+password manager for business | en | us | b2b_saas
+
+# ---- marketing ----
+content marketing strategy | en | us | marketing
+linkedin outreach | en | us | marketing
+cold email templates | en | us | marketing
+email deliverability | en | us | marketing
+backlink audit | en | us | marketing
+technical seo checklist | en | us | marketing
+local seo | en | gb | marketing
+google business profile | en | us | marketing
+programmatic seo | en | us | marketing
+schema markup | en | us | marketing
+core web vitals | en | us | marketing
+ai overviews | en | us | marketing
+generative engine optimization | en | us | marketing
+brand monitoring | en | us | marketing
+influencer marketing | en | us | marketing
+affiliate marketing | en | us | marketing
+conversion rate optimization | en | us | marketing
+product hunt launch | en | us | marketing
+newsletter growth | en | us | marketing
+press release | en | us | marketing
+
+# ---- ecommerce ----
+wireless earbuds | en | us | ecommerce
+office chair | en | us | ecommerce
+mechanical keyboard | en | us | ecommerce
+yoga mat | en | us | ecommerce
+coffee grinder | en | us | ecommerce
+air fryer | en | us | ecommerce
+laptop backpack | en | us | ecommerce
+baby monitor | en | us | ecommerce
+electric toothbrush | en | us | ecommerce
+mattress | en | us | ecommerce
+robot vacuum | en | us | ecommerce
+gaming monitor | en | us | ecommerce
+hiking boots | en | us | ecommerce
+skincare routine | en | us | ecommerce
+protein powder | en | us | ecommerce
+
+# ---- local services ----
+electrician | en | gb | local_services
+roof repair | en | us | local_services
+car mot | en | gb | local_services
+locksmith | en | us | local_services
+wedding photographer | en | us | local_services
+pest control | en | us | local_services
+personal trainer | en | gb | local_services
+accountant | en | gb | local_services
+web designer | en | gb | local_services
+driving lessons | en | gb | local_services
+
+# ---- health (sensitive: empties expected) ----
+anxiety | en | us | health_sensitive
+depression symptoms | en | us | health_sensitive
+high blood pressure | en | us | health_sensitive
+migraine | en | gb | health_sensitive
+pregnancy | en | us | health_sensitive
+weight loss | en | us | health_sensitive
+vaccine | en | us | health_sensitive
+cancer screening | en | gb | health_sensitive
+adhd | en | us | health_sensitive
+sleep apnea | en | us | health_sensitive
+
+# ---- finance ----
+mortgage rates | en | us | finance
+savings account | en | gb | finance
+stock market | en | us | finance
+bitcoin | en | us | finance
+retirement planning | en | us | finance
+tax return | en | gb | finance
+business loan | en | us | finance
+car insurance | en | us | finance
+budgeting app | en | us | finance
+etf | en | us | finance
+
+# ---- tech and dev ----
+react hooks | en | us | tech_dev
+typescript generics | en | us | tech_dev
+kubernetes | en | us | tech_dev
+postgres index | en | us | tech_dev
+git rebase | en | us | tech_dev
+rest api design | en | us | tech_dev
+machine learning | en | us | tech_dev
+vector database | en | us | tech_dev
+llm fine tuning | en | us | tech_dev
+web scraping | en | us | tech_dev
+aws lambda | en | us | tech_dev
+next js | en | us | tech_dev
+linux commands | en | us | tech_dev
+raspberry pi projects | en | us | tech_dev
+cybersecurity | en | us | tech_dev
+
+# ---- home and garden ----
+vegetable garden | en | us | home_garden
+lawn care | en | us | home_garden
+bathroom tiles | en | gb | home_garden
+heat pump | en | gb | home_garden
+solar panels | en | us | home_garden
+indoor plants | en | us | home_garden
+paint colors | en | us | home_garden
+diy shelves | en | us | home_garden
+composting | en | us | home_garden
+home insulation | en | gb | home_garden
+
+# ---- travel ----
+hotels in lisbon | en | us | travel
+things to do in tokyo | en | us | travel
+road trip | en | us | travel
+travel insurance | en | gb | travel
+visa requirements | en | us | travel
+camping gear | en | us | travel
+city breaks | en | gb | travel
+cruise | en | us | travel
+backpacking | en | us | travel
+airport parking | en | gb | travel
+
+# ---- education, food, legal, misc ----
+online degree | en | us | education
+study tips | en | us | education
+ielts preparation | en | gb | education
+coding bootcamp | en | us | education
+sourdough bread | en | us | food
+vegan recipes | en | us | food
+slow cooker | en | us | food
+meal delivery | en | us | food
+employment contract | en | gb | legal
+trademark registration | en | us | legal
+divorce lawyer | en | us | legal
+will and testament | en | gb | legal
+podcast microphone | en | us | misc
+photography tips | en | us | misc
+board games | en | us | misc
+electric cars | en | us | misc
+second hand bikes | en | gb | misc
+ai image generator | en | us | misc
+language exchange | en | us | misc
+notion templates | en | us | misc
+
+# ---- non-English (language | country) ----
+software de crm | es | es | non_english
+marketing digital | es | mx | non_english
+mejor portátil | es | es | non_english
+comment apprendre l'anglais | fr | fr | non_english
+logiciel de facturation | fr | fr | non_english
+meilleur smartphone | fr | fr | non_english
+stehschreibtisch | de | de | non_english
+buchhaltungssoftware | de | de | non_english
+beste kopfhörer | de | de | non_english
+como aprender inglês | pt | br | non_english
+melhor celular | pt | br | non_english
+software de gestão | pt | pt | non_english
+miglior smartphone | it | it | non_english
+software gestionale | it | it | non_english
+ricette veloci | it | it | non_english
+zzp boekhouding | nl | nl | non_english
+beste laptop | nl | nl | non_english
+bästa mobil | sv | se | non_english
+najlepszy laptop | pl | pl | non_english
+yoga classes in hindi | hi | in | non_english

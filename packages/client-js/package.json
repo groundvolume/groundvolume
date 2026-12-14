@@ -1,0 +1,14 @@
+{
+  "name": "@groundvolume/client",
+  "version": "0.1.0",
+  "description": "Client for the Groundvolume data API: your own search data, measured keyword volumes, reports and suggestions. No dependencies.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist", "LICENSE", "README.md"],
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "engines": { "node": ">=18" },
+  "keywords": ["seo", "search-console", "keywords", "groundvolume"]
+}

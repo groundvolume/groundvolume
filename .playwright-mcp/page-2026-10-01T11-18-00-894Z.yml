@@ -1,0 +1,48 @@
+- generic [ref=f7e2]:
+  - generic [ref=f7e3]:
+    - generic [ref=f7e4]:
+      - generic [ref=f7e6]:
+        - generic [ref=f7e7] [cursor=pointer]
+        - link "WIPO" [ref=f7e9] [cursor=pointer]:
+          - /url: https://www.wipo.int/portal/en/
+        - generic [ref=f7e16]: Help
+        - generic [ref=f7e20]: English
+        - generic [ref=f7e24]: IP Portal login
+      - generic "Collapse navigation" [ref=f7e27] [cursor=pointer]
+    - generic [ref=f7e143]:
+      - navigation [ref=f7e150]:
+        - list [ref=f7e151]:
+          - link "BRAND NAME" [ref=f7e153] [cursor=pointer]:
+            - /url: /en/similarname
+          - link "BRAND LOGO" [ref=f7e155] [cursor=pointer]:
+            - /url: /en/similarlogo
+          - link "ADVANCED SEARCH" [ref=f7e157] [cursor=pointer]:
+            - /url: /en/advancedsearch
+          - link "Explore" [ref=f7e159] [cursor=pointer]:
+            - /url: /en/explore/visu
+          - link "↗Vienna assistant" [ref=f7e161] [cursor=pointer]:
+            - /url: /en/vienna
+          - link "↗G&S Explorer" [ref=f7e163] [cursor=pointer]:
+            - /url: /en/gs
+          - link "Reports" [ref=f7e165] [cursor=pointer]:
+            - /url: /en/reports
+        - list
+      - generic [ref=f7e168]:
+        - generic [ref=f7e169]:
+          - list [ref=f7e171]:
+            - listitem [ref=f7e172]:
+              - generic [ref=f7e173]: "Brand name:"
+              - text: contains the word 'groundvolume'
+          - generic [ref=f7e174]:
+            - button "Edit your search" [ref=f7e175] [cursor=pointer]
+            - button "TMview" [ref=f7e177] [cursor=pointer]
+        - generic [ref=f7e179]:
+          - generic [ref=f7e180]: No results found!
+          - list [ref=f7e182]:
+            - generic [ref=f7e183] [cursor=pointer]:
+              - listitem [ref=f7e184]: Results view
+              - listitem [ref=f7e185]: Statistics view
+              - listitem [ref=f7e186]:
+                - generic [ref=f7e187]: 
+            - listitem
+  - generic "Processing"

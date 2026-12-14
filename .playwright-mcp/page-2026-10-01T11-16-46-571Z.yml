@@ -1,0 +1,31 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - link "Intellectual Property Office" [ref=e6] [cursor=pointer]:
+      - /url: https://www.gov.uk/government/organisations/intellectual-property-office/
+  - region "Service information" [ref=e8]:
+    - link "Apply to register a trade mark" [ref=e12] [cursor=pointer]:
+      - /url: ""
+  - main [ref=e15]:
+    - heading "Security check" [level=1] [ref=e16]
+    - paragraph [ref=e17]: When we notice a high number of visits from a single user, we perform a security check to ensure the user is genuine. This is to keep our services safe from automated systems which are attempting to extract copies of our data (also known as ‘data mining’).
+    - paragraph [ref=e18]: This security check is required for you to continue to the apply to register a trade mark service.
+    - paragraph
+    - main:
+      - generic:
+        - heading [level=2]
+        - paragraph
+        - alert
+    - paragraph
+  - contentinfo [ref=e19]:
+    - generic [ref=e31]:
+      - generic [ref=e32]:
+        - heading "Support links" [level=2] [ref=e33]
+        - generic [ref=e36]:
+          - text: All content is available under the
+          - link "Open Government Licence v3.0" [ref=e37] [cursor=pointer]:
+            - /url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+          - text: ", except where otherwise stated"
+      - link "© Crown copyright" [ref=e39] [cursor=pointer]:
+        - /url: https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/

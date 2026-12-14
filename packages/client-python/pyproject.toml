@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "groundvolume"
+version = "0.1.0"
+description = "Client for the Groundvolume data API: your own search data, measured keyword volumes, reports and suggestions. Standard library only."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+keywords = ["seo", "search-console", "keywords", "groundvolume"]
+
+[tool.setuptools]
+packages = ["groundvolume"]

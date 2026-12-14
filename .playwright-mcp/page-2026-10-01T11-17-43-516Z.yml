@@ -1,0 +1,11 @@
+- generic [ref=f7e2]:
+  - generic [ref=f7e4]:
+    - generic [ref=f7e6]:
+      - generic [ref=f7e7] [cursor=pointer]
+      - link "WIPO" [ref=f7e9] [cursor=pointer]:
+        - /url: https://www.wipo.int/portal/en/
+      - generic [ref=f7e16]: Help
+      - generic [ref=f7e20]: English
+      - generic [ref=f7e24]: IP Portal login
+    - generic "Collapse navigation" [ref=f7e27] [cursor=pointer]
+  - generic "Processing"

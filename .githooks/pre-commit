@@ -1,0 +1,27 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Groundvolume contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+# Blocks a commit that contains something that looks like a secret.
+# Enable once per clone:  git config core.hooksPath .githooks
+#
+# Uses a local gitleaks binary if there is one, otherwise its official container image (needs Docker).
+# If neither is available the commit is NOT blocked, but you are warned loudly, so install one of them.
+# If the scanner itself fails to run, the commit IS blocked (fail closed): fix the scanner, do not skip it.
+
+set -e
+
+if command -v gitleaks >/dev/null 2>&1; then
+  exec gitleaks git --staged --no-banner --redact -v
+fi
+
+if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+  ROOT="$(git rev-parse --show-toplevel)"
+  # On Windows (Git Bash), Docker needs a Windows path, and the shell must not rewrite the /repo mount point.
+  if command -v cygpath >/dev/null 2>&1; then
+    ROOT="$(cygpath -w "$ROOT")"
+  fi
+  MSYS_NO_PATHCONV=1 exec docker run --rm -v "$ROOT:/repo" ghcr.io/gitleaks/gitleaks:latest git /repo --staged --no-banner --redact -v
+fi
+
+echo "WARNING: no secret scanner available (install gitleaks, or start Docker). Skipping the secret check." >&2
+exit 0

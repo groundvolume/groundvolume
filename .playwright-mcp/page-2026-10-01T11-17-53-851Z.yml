@@ -1,0 +1,85 @@
+- generic [ref=f7e2]:
+  - generic [ref=f7e3]:
+    - generic [ref=f7e4]:
+      - generic [ref=f7e6]:
+        - generic [ref=f7e7] [cursor=pointer]
+        - link "WIPO" [ref=f7e9] [cursor=pointer]:
+          - /url: https://www.wipo.int/portal/en/
+        - generic [ref=f7e16]: Help
+        - generic [ref=f7e20]: English
+        - generic [ref=f7e24]: IP Portal login
+      - generic "Collapse navigation" [ref=f7e27] [cursor=pointer]
+    - generic [ref=f7e33]:
+      - generic [ref=f7e35]:
+        - heading "Global Brand Database" [level=1] [ref=f7e42]
+        - navigation [ref=f7e50]:
+          - list [ref=f7e51]:
+            - link "BRAND NAME" [ref=f7e53] [cursor=pointer]:
+              - /url: /en/similarname
+            - link "BRAND LOGO" [ref=f7e55] [cursor=pointer]:
+              - /url: /en/similarlogo
+            - link "ADVANCED SEARCH" [ref=f7e57] [cursor=pointer]:
+              - /url: /en/advancedsearch
+            - link "Explore" [ref=f7e59] [cursor=pointer]:
+              - /url: /en/explore/visu
+            - link "↗Vienna assistant" [ref=f7e61] [cursor=pointer]:
+              - /url: /en/vienna
+            - link "↗G&S Explorer" [ref=f7e63] [cursor=pointer]:
+              - /url: /en/gs
+            - link "Reports" [ref=f7e65] [cursor=pointer]:
+              - /url: /en/reports
+          - list
+      - generic [ref=f7e66]:
+        - generic [ref=f7e67]:
+          - generic [ref=f7e69]:
+            - generic [ref=f7e70]:
+              - text: Searching Trademark applications, appellations of origin, emblems and international non-proprietary names. Covering 76,857,769 records from 89 data sources.
+              - link "Check our data coverage" [ref=f7e71] [cursor=pointer]:
+                - /url: /en/coverage
+            - list
+          - generic [ref=f7e72]:
+            - button "Search" [disabled]
+        - generic [ref=f7e76]:
+          - generic [ref=f7e81]:
+            - generic: Brand name
+            - textbox [ref=f7e82]
+          - 'generic "Results will contain the entered term but can also include extra words or letters before and after the term. Example: If we search for \"tree\" we will get matches with \"tree\" but also \"happy tree\", \"treehouses\"." [ref=f7e84]':
+            - generic [ref=f7e86]:
+              - generic: Search strategy
+              - combobox [ref=f7e87]:
+                - option "Embedded (results contain entered term)" [selected]
+                - option "Match exact expression"
+                - option "Fuzzy (results are spelled similarly to entered term)"
+                - option "Phonetic (matches sound like entered term)"
+                - option "Stemming (results share the same stem or root like the entered term)"
+              - text: expand_more
+        - generic [ref=f7e91]:
+          - generic [ref=f7e96]:
+            - generic: Owner name
+            - textbox [ref=f7e97]
+          - generic [ref=f7e102]:
+            - generic: Application / Registration Number
+            - textbox [ref=f7e103]
+        - generic [ref=f7e107]:
+          - generic "Office where the trademark application has been filed." [ref=f7e108]:
+            - generic [ref=f7e110]:
+              - generic [ref=f7e111]: IP office
+              - textbox [ref=f7e113]
+          - generic "The countries or regions where the trademark is protected or where protection is pending." [ref=f7e114]:
+            - generic [ref=f7e116]:
+              - generic [ref=f7e117]: Designation country
+              - textbox [ref=f7e119]
+        - generic [ref=f7e123]:
+          - generic "The Nice Classification is an international classification of goods and services applied to define the scope of protection of a trademark" [ref=f7e124]:
+            - generic [ref=f7e126]:
+              - generic [ref=f7e127]: Nice classification
+              - textbox [ref=f7e129]
+          - generic "A list of terms characterizing the goods and services on which a trademark is intended to be used." [ref=f7e130]:
+            - generic [ref=f7e134]:
+              - generic: Goods and services
+              - textbox [ref=f7e135]
+        - banner [ref=f7e140]:
+          - heading "RECENT SEARCHES (1) chevron_right" [level=2] [ref=f7e141] [cursor=pointer]:
+            - text: RECENT SEARCHES (1)
+            - generic [ref=f7e142]: chevron_right
+  - generic "Processing"

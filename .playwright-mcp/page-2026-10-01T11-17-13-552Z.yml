@@ -1,0 +1,103 @@
+- generic [ref=f6e2]:
+  - generic [ref=f6e3]:
+    - generic [ref=f6e4]:
+      - generic [ref=f6e6]:
+        - generic [ref=f6e7] [cursor=pointer]
+        - link "WIPO" [ref=f6e9] [cursor=pointer]:
+          - /url: https://www.wipo.int/portal/en/
+        - generic [ref=f6e16]: Help
+        - generic [ref=f6e20]: English
+        - generic [ref=f6e24]: IP Portal login
+      - generic "Collapse navigation" [ref=f6e27] [cursor=pointer]
+    - generic [ref=f6e33]:
+      - navigation [ref=f6e40]:
+        - list [ref=f6e41]:
+          - link "BRAND NAME" [ref=f6e43] [cursor=pointer]:
+            - /url: /en/similarname
+          - link "BRAND LOGO" [ref=f6e45] [cursor=pointer]:
+            - /url: /en/similarlogo
+          - link "ADVANCED SEARCH" [ref=f6e47] [cursor=pointer]:
+            - /url: /en/advancedsearch
+          - link "Explore" [ref=f6e49] [cursor=pointer]:
+            - /url: /en/explore/visu
+          - link "↗Vienna assistant" [ref=f6e51] [cursor=pointer]:
+            - /url: /en/vienna
+          - link "↗G&S Explorer" [ref=f6e53] [cursor=pointer]:
+            - /url: /en/gs
+          - link "Reports" [ref=f6e55] [cursor=pointer]:
+            - /url: /en/reports
+        - list
+      - generic [ref=f6e57]:
+        - generic [ref=f6e58]:
+          - generic [ref=f6e59]:
+            - generic [ref=f6e60]:
+              - generic [ref=f6e61]:
+                - text: Searching Trademark applications, appellations of origin, emblems and international non-proprietary names. Covering 76,857,769 records from 89 data sources.
+                - link "Check our data coverage" [ref=f6e62] [cursor=pointer]:
+                  - /url: /en/coverage
+              - list
+            - generic [ref=f6e63]:
+              - button "Edit your search" [ref=f6e64] [cursor=pointer]
+              - button "TMview" [ref=f6e66] [cursor=pointer]
+          - generic [ref=f6e68]:
+            - generic [ref=f6e69]: Displaying 1-30 of 76,949,864 results (Most relevant first)
+            - list [ref=f6e71]:
+              - generic [ref=f6e72] [cursor=pointer]:
+                - listitem [ref=f6e73]: Results view
+                - listitem [ref=f6e74]: Statistics view
+                - listitem [ref=f6e75]:
+                  - generic [ref=f6e76]: 
+              - listitem
+        - list [ref=f6e85]:
+          - listitem [ref=f6e87] [cursor=pointer]: Change layout
+          - listitem [ref=f6e89] [cursor=pointer]: Sort results
+          - listitem [ref=f6e91] [cursor=pointer]: Results per page
+          - listitem [ref=f6e93] [cursor=pointer]: Download results
+          - listitem
+        - generic [ref=f6e96]:
+          - banner [ref=f6e98]:
+            - generic [ref=f6e100]:
+              - generic [ref=f6e101] [cursor=pointer]: arrow_back
+              - generic [ref=f6e102] [cursor=pointer]: Filters
+          - generic [ref=f6e106]:
+            - generic [ref=f6e108] [cursor=pointer]:
+              - checkbox "Select all" [ref=f6e109]
+              - text: Select all
+            - list [ref=f6e110]:
+              - listitem [ref=f6e111]
+              - listitem [ref=f6e112]
+              - listitem [ref=f6e113]
+              - listitem [ref=f6e114]
+              - listitem [ref=f6e115]
+              - listitem [ref=f6e116]
+              - listitem [ref=f6e117]
+              - listitem [ref=f6e118]
+              - listitem [ref=f6e119]
+              - listitem [ref=f6e120]
+              - listitem [ref=f6e121]
+              - listitem [ref=f6e122]
+              - listitem [ref=f6e123]
+              - listitem [ref=f6e124]
+              - listitem [ref=f6e125]
+              - listitem [ref=f6e126]
+              - listitem [ref=f6e127]
+              - listitem [ref=f6e128]
+              - listitem [ref=f6e129]
+              - listitem [ref=f6e130]
+              - listitem [ref=f6e131]
+              - listitem [ref=f6e132]
+              - listitem [ref=f6e133]
+              - listitem [ref=f6e134]
+              - listitem [ref=f6e135]
+              - listitem [ref=f6e136]
+              - listitem [ref=f6e137]
+              - listitem [ref=f6e138]
+              - listitem [ref=f6e139]
+              - listitem [ref=f6e140]
+            - generic [ref=f6e142]:
+              - button "«" [disabled] [ref=f6e143]
+              - button "‹" [disabled] [ref=f6e144]
+              - generic [ref=f6e145]: Page 1 / 2564996
+              - button "›" [ref=f6e146] [cursor=pointer]
+              - button "»" [ref=f6e147] [cursor=pointer]
+  - generic "Processing"

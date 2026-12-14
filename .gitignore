@@ -1,0 +1,17 @@
+node_modules
+.env
+.env.*
+!.env.example
+.data
+dist
+*.log
+d0-results
+research_notes/
+reports/
+
+# Private notes (business reasoning, templates, backups). Never publish.
+private-docs/
+__pycache__/
+*.pyc
+.stfolder/
+.stignore

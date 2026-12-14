@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Groundvolume contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+[extend]
+useDefault = true
+
+# Made-up API keys that the tests sign in with. They unlock nothing.
+[[allowlists]]
+description = "fake keys used by tests"
+regexes = ['''gv_(testkey|otherkey)0123456789''']
